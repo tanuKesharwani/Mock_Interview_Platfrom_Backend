@@ -28,8 +28,8 @@ public class GroqProviderService implements AiProviderService {
 
 	private final ObjectMapper objectMapper = new ObjectMapper();
 
-	@Value("${gemini.api.key}")
-	private String geminiApiKey;
+	@Value("${groq.api.key}")
+	private String groqApiKey;
 
 	@Override
 	public String generateQuestions(String prompt) {
@@ -56,7 +56,7 @@ public class GroqProviderService implements AiProviderService {
 
 			HttpHeaders headers = new HttpHeaders();
 
-			headers.setBearerAuth(geminiApiKey);
+			headers.setBearerAuth(groqApiKey);
 			headers.setContentType(MediaType.APPLICATION_JSON);
 
 			HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestBody, headers);
